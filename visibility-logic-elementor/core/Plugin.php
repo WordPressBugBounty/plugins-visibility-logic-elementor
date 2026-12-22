@@ -463,6 +463,17 @@ class Plugin extends Singleton {
 
 		$options = apply_filters( 'stax/visibility/apply_conditions', [], $settings, $item );
 
+		// A Visibility Logic Pro condition is switched on for this element but Pro is not active: the rule cannot be
+		// checked, so the element is hidden instead of shown to everyone.
+		if ( ! defined( 'STAX_VISIBILITY_PRO_VERSION' ) ) {
+			foreach ( Resources::pro_condition_switches() as $switch ) {
+				if ( ! empty( $settings[ $switch ] ) ) {
+					$options['pro_missing'] = Resources::hiding_answer( $settings );
+					break;
+				}
+			}
+		}
+
 		if ( empty( $options ) ) {
 			return $default_render;
 		}

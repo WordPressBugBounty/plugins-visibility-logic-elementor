@@ -231,6 +231,13 @@ class UserMetaVisibility extends Singleton {
 		$meta_check_value   = $settings[ self::SECTION_PREFIX . 'user_meta_value' ];
 
 		foreach ( $settings[ self::SECTION_PREFIX . 'user_meta_options' ] as $meta ) {
+			// Passwords, keys and other secrets are never compared: the element is hidden instead.
+			if ( ! is_string( $meta ) || Resources::is_protected_field( $meta ) ) {
+				$options['user_meta'] = Resources::hiding_answer( $settings );
+
+				return $options;
+			}
+
 			$user_meta = get_user_meta( $current_user->ID, $meta, true );
 
 			if ( isset( $current_user->{$meta} ) ) {

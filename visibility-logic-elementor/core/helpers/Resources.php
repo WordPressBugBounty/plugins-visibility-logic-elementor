@@ -148,6 +148,61 @@ final class Resources extends Singleton {
 	 *
 	 * @return array
 	 */
+	/**
+	 * The answer of a condition that cannot be checked safely (a blocked value, a missing plugin): the one that
+	 * hides the element, whatever the rule says (Show: not met, Hide: met).
+	 *
+	 * @param array $settings Element settings.
+	 *
+	 * @return bool
+	 */
+	public static function hiding_answer( $settings ) {
+		return empty( $settings[ Singleton::SECTION_PREFIX . 'show_hide' ] );
+	}
+
+	/**
+	 * User fields and meta keys a visibility rule may not read (credentials and secrets): a rule could otherwise
+	 * be used to find out their values.
+	 *
+	 * @param string $key Field or meta key.
+	 *
+	 * @return bool
+	 */
+	public static function is_protected_field( $key ) {
+		$key   = strtolower( (string) $key );
+		$exact = [ 'user_pass', 'user_activation_key' ];
+		$parts = [ 'password', 'passwd', 'secret', 'token', 'api_key', 'apikey', 'private_key', 'two_factor', 'totp', 'backup_codes' ];
+
+		$protected = in_array( $key, $exact, true );
+
+		foreach ( $parts as $part ) {
+			$protected = $protected || false !== strpos( $key, $part );
+		}
+
+		/**
+		 * Whether a field is protected from visibility rules.
+		 *
+		 * @param bool   $protected Protected.
+		 * @param string $key       Field or meta key.
+		 */
+		return (bool) apply_filters( 'stax/visibility/protected_field', $protected, $key );
+	}
+
+	/**
+	 * Element setting keys that switch on a Visibility Logic Pro condition.
+	 *
+	 * @return string[]
+	 */
+	public static function pro_condition_switches() {
+		$switches = [];
+
+		foreach ( [ 'ip_referrer', 'geo_location', 'advanced_user_meta', 'post', 'archive', 'conditional_tags', 'dynamic_conditions', 'woocommerce_users', 'edd_users', 'query_string', 'language', 'advanced_acf' ] as $condition ) {
+			$switches[] = Singleton::SECTION_PREFIX . $condition . '_enabled';
+		}
+
+		return $switches;
+	}
+
 	public static function get_pro_widget_options() {
 		return [
 			'ip-referrer'        => [

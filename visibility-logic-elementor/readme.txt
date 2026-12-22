@@ -4,7 +4,7 @@ Tags: elementor, visibility, display conditions, conditional visibility, dynamic
 Requires at least: 5.0
 Requires PHP: 7.4
 Tested up to: 7.2
-Stable tag: 2.5.5
+Stable tag: 2.5.6
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -132,6 +132,10 @@ Visibility Logic Pro:
 6. **Admin Panel**: Global plugin settings and configuration
 
 == Changelog ==
+
+= 2.5.6 =
+* Security fix: User Meta rules no longer compare passwords, login keys and other secret user fields (field names that contain password, secret, token, api_key and similar). An element with such a rule is now hidden. Ordinary fields and meta keys work as before; the `stax/visibility/protected_field` filter can allow or block a key.
+* Security fix: an element whose rule uses a Visibility Logic Pro condition is now hidden while Visibility Logic Pro is not active, instead of being shown to everyone. If you deactivated Pro on purpose, switch those Pro conditions off on the element (or remove its rule) to show it again.
 
 = 2.5.5 =
 * Security fix: with Elementor's Agent Ready feature on (Markdown pages, llms-full.txt, the WebMCP read_page_content tool), the text of elements hidden by Visibility Logic, including everything inside a hidden section or container, could be read by anyone in those Markdown outputs. Elements with visibility rules are now left out of Elementor's Markdown for every visitor, and Markdown that Elementor cached before this update is cleared once. The pages themselves are not changed. Please update.
@@ -294,6 +298,9 @@ Visibility Logic Pro:
 * Initial release
 
 == Upgrade Notice ==
+
+= 2.5.6 =
+Security fix: rules can no longer read secret user fields, and elements with Pro conditions are hidden while Visibility Logic Pro is not active. Please update.
 
 = 2.5.5 =
 Security fix: the text of hidden elements could be read in Elementor's Markdown outputs (.md pages, llms-full.txt, WebMCP). Please update.
